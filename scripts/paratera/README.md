@@ -48,3 +48,33 @@ ls -lt logs | head
 tail -100 logs/metric-smoke-cu116-*.out
 tail -100 logs/metric-smoke-cu116-*.err
 ```
+
+Step 3 training-column smoke starts from one baseline checkpoint and runs a
+very short flow-continuation column. Upload `flow_0160000.pt` to:
+
+```bash
+~/METRIC_TRANSFER_PARATERA/20260710_bootstrap/checkpoints/flow_0160000.pt
+```
+
+Set `DATA_PATH` to the ImageNet ImageFolder root, then check assets:
+
+```bash
+cd ~/METRIC_TRANSFER_PARATERA/20260710_bootstrap
+chmod +x scripts/check_step3_assets_20260711.sh scripts/run_unite_short_column_20260711.sh scripts/submit_flow_short_smoke_20260711.sh
+DATA_PATH=/path/to/imagenet bash scripts/check_step3_assets_20260711.sh
+```
+
+Submit a 20-step continuation smoke:
+
+```bash
+DATA_PATH=/path/to/imagenet EXTRA_STEPS=20 bash scripts/submit_flow_short_smoke_20260711.sh
+```
+
+Watch logs:
+
+```bash
+squeue -u scx7f0e
+ls -lt logs | head
+tail -120 logs/unite-short-col-*.out
+tail -120 logs/unite-short-col-*.err
+```
