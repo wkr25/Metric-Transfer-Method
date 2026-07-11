@@ -12,6 +12,14 @@ Recommended server-side layout:
 mkdir -p ~/METRIC_TRANSFER_PARATERA/20260710_bootstrap/{src,external,data,checkpoints,feature_stats,outputs,logs,scripts,envs}
 ```
 
+Or use the layout helper:
+
+```bash
+cd ~/METRIC_TRANSFER_PARATERA/20260710_bootstrap
+chmod +x scripts/bootstrap_project_layout_20260711.sh
+bash scripts/bootstrap_project_layout_20260711.sh
+```
+
 After uploading, run from:
 
 ```bash
@@ -78,3 +86,12 @@ ls -lt logs | head
 tail -120 logs/unite-short-col-*.out
 tail -120 logs/unite-short-col-*.err
 ```
+
+Before full ImageNet is available, continue with code preparation:
+
+```bash
+cd ~/METRIC_TRANSFER_PARATERA/20260710_bootstrap/src/Metric-Transfer-Method
+PYTHONPATH=src python scripts/tests/test_distribution_losses.py
+```
+
+This checks that the differentiable FD/KID/MMD objectives have gradients.
